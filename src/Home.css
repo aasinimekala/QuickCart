@@ -1,0 +1,165 @@
+
+.home-page {
+  min-height: 85vh;
+  padding: 25px 6%;
+  background: #fff9fc;
+}
+
+.brand-name {
+  color: #c05285;
+  font-size: 27px;
+  font-weight: bold;
+  margin-bottom: 45px;
+}
+
+.brand-name span {
+  display: block;
+  color: #a58a9c;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 45px;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero-tag {
+  color: #c05285;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.hero-content h1 {
+  font-family: Georgia, serif;
+  font-size: 55px;
+  line-height: 1.2;
+  color: #493447;
+  margin: 35px 0 20px;
+}
+
+.hero-content h1 span {
+  display: block;
+  color: #d16b9a;
+  font-style: italic;
+}
+
+.hero-content p {
+  color: #806879;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 520px;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.explore-button {
+  background: #c05285;
+  color: white;
+  padding: 17px 23px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.explore-button:hover {
+  background: #a83e70;
+}
+
+.category-button {
+  color: #493447;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.hero-image {
+  flex: 1;
+  max-width: 550px;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  display: block;
+}
+
+.image-caption {
+  background: #fff0f6;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.image-caption span {
+  color: #c05285;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.image-caption h3 {
+  color: #493447;
+  font-family: Georgia, serif;
+  margin: 0;
+  font-size: 16px;
+}
+
+@media (max-width: 850px) {
+  .hero-section {
+    flex-direction: column;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  .hero-image {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .hero-image img {
+    height: 300px;
+  }
+}
+
+@media (max-width: 500px) {
+  .home-page {
+    padding: 22px;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+
+  .image-caption {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

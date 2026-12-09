@@ -1,0 +1,142 @@
+
+/* Main page */
+.dessert-page {
+  min-height: 100vh;
+  padding: 30px 5%;
+  background: #fff8fb;
+}
+
+/* Dessert heading banner */
+.dessert-heading {
+  text-align: center;
+  padding: 45px 20px;
+  margin-bottom: 35px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #f8c8dc, #e6d9fa);
+  box-shadow: 0 5px 18px rgba(117, 69, 104, 0.10);
+}
+
+.dessert-heading h1 {
+  color: #754568;
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.dessert-heading p {
+  color: #754568;
+  font-size: 17px;
+}
+
+/* Section title */
+.dessert-title {
+  color: #754568;
+  font-size: 27px;
+  margin: 25px 0;
+}
+
+/* Product grid */
+.dessert-container {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Product cards */
+.dessert-card {
+  background: white;
+  padding: 15px;
+  border-radius: 18px;
+  border: 1px solid #f5dce9;
+  box-shadow: 0 4px 15px rgba(117, 69, 104, 0.08);
+  transition: 0.3s;
+}
+
+.dessert-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(216, 91, 145, 0.18);
+}
+
+/* Dessert images */
+.dessert-image {
+  width: 100%;
+  height: 150px;
+  background: #fff0f6;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.dessert-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Product details */
+.dessert-card h3 {
+  color: #754568;
+  font-size: 16px;
+  margin: 13px 0 7px;
+}
+
+.dessert-card p {
+  color: #888;
+  font-size: 14px;
+  margin: 5px 0 12px;
+}
+
+/* Price and add button */
+.dessert-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.dessert-bottom h3 {
+  color: #d85b91;
+  font-size: 19px;
+  margin: 0;
+}
+
+.dessert-bottom button {
+  background: linear-gradient(135deg, #e98bb7, #c69bea);
+  color: white;
+  border: none;
+  padding: 9px 19px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dessert-bottom button:hover {
+  background: #754568;
+  transform: scale(1.05);
+}
+
+/* Responsive design */
+@media (max-width: 1000px) {
+  .dessert-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .dessert-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+  }
+
+  .dessert-page {
+    padding: 20px 12px;
+  }
+
+  .dessert-heading h1 {
+    font-size: 25px;
+  }
+
+  .dessert-image {
+    height: 120px;
+  }
+}
+
