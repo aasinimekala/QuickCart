@@ -40,16 +40,15 @@ body {
 
 .nav-card {
   text-decoration: none;
-  color: #fff2f8;
-  padding: 11px 17px;
-  border-radius: 25px;
+  color: white;
+  background: #d65b91;
+  padding: 12px 20px;
+  border-radius: 10px;
   font-weight: bold;
-  transition: 0.3s;
 }
 
 .nav-card:hover {
-  background: #e9a9c5;
-  color: #493447;
+  background: #bd477d;
 }
 
 .cart-button {
@@ -82,4 +81,27 @@ body {
     padding: 9px 11px;
     font-size: 13px;
   }
+}
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page-content {
+  width: 100%;
+  min-height: calc(100vh - 70px);
 }

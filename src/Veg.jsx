@@ -35,7 +35,7 @@ function Veg() {
     
     <>
     <div className="veg-page">
-      <ToastContainer position="top-center" autoClose={2000}/>
+      <ToastContainer position="top-right" autoClose={2000}/>
       
 
         <h2 className="veg-title">Shop Fresh Vegetables</h2>

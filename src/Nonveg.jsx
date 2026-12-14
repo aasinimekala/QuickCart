@@ -36,7 +36,7 @@ function Nonveg() {
   return (
     <>
       <div className="nonveg-page">
-        <ToastContainer position="top-center" autoClose={2000}/>
+        <ToastContainer position="top-right" autoClose={2000}/>
 
         <h2 className="nonveg-title">Shop Non-Veg Products</h2>
 

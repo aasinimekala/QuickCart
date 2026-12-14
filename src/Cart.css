@@ -107,63 +107,34 @@
   font-size: 13px;
 }
 
-.remove-button {
-  background: #e879a9;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 9px;
+/* Quantity Buttons */
+
+.quantity-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Simple Button Styling */
+
+.increment-btn,
+.decrement-btn,
+.remove-btn,
+.clear-cart-btn {
+  background: white;
+  color: #bd477d;
+  border: 1px solid #bd477d;
+  padding: 6px 12px;
+  border-radius: 4px;
   font-size: 14px;
-  font-weight: bold;
   cursor: pointer;
-  transition: 0.3s;
 }
 
-.remove-button:hover {
-  background: #c94f85;
-  transform: scale(1.05);
+/* Clear Cart Button */
+
+.clear-cart-btn {
+  display: block;
+  margin: 20px auto;
 }
 
-.grand-total {
-  max-width: 1050px;
-  margin: 30px auto;
-  padding: 25px;
-  background: #493447;
-  color: white;
-  border-radius: 15px;
-  text-align: right;
-}
-
-.grand-total h2 {
-  font-size: 25px;
-  margin: 0;
-}
-
-@media (max-width: 700px) {
-  .cart-container {
-    padding: 25px 15px;
-  }
-
-  .cart-container > h1 {
-    font-size: 26px;
-  }
-
-  .cart-item {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .cart-image {
-    width: 100%;
-    height: 190px;
-  }
-
-  .cart-total {
-    text-align: left;
-  }
-
-  .grand-total {
-    text-align: center;
-  }
-}
 
