@@ -5,6 +5,7 @@
 
 .cart-container {
   min-height: 100vh;
+  width: 100%;
   padding: 40px 6%;
   background: linear-gradient(135deg, #fff5fa, #f4efff);
   font-family: Arial, sans-serif;
@@ -47,6 +48,7 @@
 
 .cart-item {
   max-width: 1050px;
+  width: 100%;
   margin: 18px auto;
   padding: 22px;
   background: white;
@@ -77,6 +79,7 @@
 
 .cart-details {
   flex: 1;
+  min-width: 0;
 }
 
 .cart-details h3 {
@@ -136,6 +139,26 @@
   display: block;
   margin: 20px auto;
 }
+
+/* Grand Total Box */
+
+.grand-total {
+  max-width: 1050px;
+  width: 100%;
+  margin: 30px auto;
+  padding: 25px;
+  background: #493447;
+  color: white;
+  border-radius: 15px;
+  text-align: right;
+}
+
+.grand-total h2 {
+  font-size: 25px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 /* Mobile Responsive Design */
 
 @media (max-width: 700px) {
@@ -179,9 +202,10 @@
 
   .cart-total h3 {
     font-size: 20px;
+    overflow-wrap: anywhere;
   }
 
-  /* Increment, Decrement and Remove Buttons */
+  /* Mobile Quantity Buttons */
 
   .quantity-buttons {
     width: 100%;
@@ -199,9 +223,17 @@
     font-size: 13px;
   }
 
+  /* Mobile Clear Cart */
+
+  .clear-cart-btn {
+    margin: 20px auto;
+  }
+
+  /* Mobile Grand Total */
+
   .grand-total {
     width: 100%;
-    padding: 18px;
+    padding: 15px 10px;
     text-align: center;
   }
 
@@ -210,5 +242,3 @@
     overflow-wrap: anywhere;
   }
 }
-
-
