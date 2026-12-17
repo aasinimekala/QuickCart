@@ -8,7 +8,7 @@ function Home() {
     <div className="home-page">
 
       <div className="brand-name">
-        🛒 QuickCart
+         QuickCart
         <span>FRESH PICKS. HAPPY MOMENTS.</span>
       </div>
 

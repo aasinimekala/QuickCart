@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import './Cart.css'
 import { toast, ToastContainer } from 'react-toastify'
 import { clearCart, decrementQuantity, incrementQuantity, removeFromCart } from './CartSlice'
+import {QRCode} from 'react-qr-code'
 
 function Cart() {
 
@@ -22,7 +23,7 @@ function Cart() {
       <ToastContainer position="top-right" autoClose={5000} />
 
 
-      <h1>🛒 My Shopping Cart</h1>
+      <h1> My Shopping Cart</h1>
 
       {cartItems.length === 0 ? (
         <div className="empty-cart">
@@ -80,6 +81,8 @@ function Cart() {
 
           <div className="grand-total">
             <h2>Grand Total: ₹{grandTotal}</h2>
+            <p>Scan Here To Pay Via UPI</p>
+            <QRCode value = {`upi://pay?pa=9640785006@ybl&pn=QuickStore&am=${grandTotal.toFixed(2)}&cu=INR`} />
           </div>
         </>
 

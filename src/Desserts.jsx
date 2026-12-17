@@ -42,7 +42,7 @@ function Desserts() {
       name: 'Chocolate Donut',
       price: 60,
       quantity: '1 piece',
-      image: 'https://images.unsplash.com/photo-1551024506-0bc2b7ecb4a6?w=500'
+      image: '/images/donut.png'
     },
     {
       id: 6,
@@ -60,9 +60,9 @@ function Desserts() {
     },
     {
       id: 8,
-      name: 'Chocolate Cupcake',
-      price: 70,
-      quantity: '1 piece',
+      name: 'Cupcakes',
+      price: 150,
+      quantity: '4 piece',
       image: 'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500'
     },
     {
@@ -75,9 +75,9 @@ function Desserts() {
     {
       id: 10,
       name: 'Gulab Jamun',
-      price: 50,
-      quantity: '2 pieces',
-      image: 'https://images.unsplash.com/photo-1666190092159-3b3c9f8c2f6d?w=500'
+      price: 90,
+      quantity: '5 pieces',
+      image: '/images/gulabjamun.png'
     }
   ]
    let dispatch = useDispatch();

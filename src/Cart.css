@@ -142,21 +142,41 @@
 
 /* Grand Total Box */
 
+/* Grand Total Box */
+
 .grand-total {
   max-width: 1050px;
   width: 100%;
   margin: 30px auto;
-  padding: 25px;
-  background: #493447;
-  color: white;
+  padding: 25px 20px;
+
+  background: transparent;
+  color: #493447;
   border-radius: 15px;
-  text-align: right;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  text-align: center;
 }
 
 .grand-total h2 {
   font-size: 25px;
   margin: 0;
-  overflow-wrap: anywhere;
+  color: #493447;
+  text-align: center;
+}
+
+/* QR Scanner */
+
+.grand-total canvas,
+.grand-total svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
 }
 
 /* Mobile Responsive Design */

@@ -8,6 +8,9 @@ import Cart from './Cart'
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import './App.css'
+import { FaDrumstickBite, FaHome, FaLeaf, FaShoppingBasket, FaShoppingCart } from 'react-icons/fa'
+import { GiCakeSlice, GiChickenLeg, GiChickenOven, GiMilkCarton, GiRoastChicken } from 'react-icons/gi'
+import Dairy from './Dairy'
 
 function App() {
   let cartItems = useSelector(globalState => globalState.cart)
@@ -19,18 +22,17 @@ function App() {
         <nav className="navbar">
 
           <Link to="/home" className="logo">
-            🛒 QuickCart
+            <FaShoppingBasket color="#D66B8C" size={30} /> QuickCart
           </Link>
 
           <div className="menu">
-            <Link to="/home" className="nav-card">🏠 Home</Link>
-            <Link to="/veg" className="nav-card">🥗 Veg</Link>
-            <Link to="/nonveg" className="nav-card">🍗 Nonveg</Link>
-            <Link to="/desserts" className="nav-card">🍰 Desserts</Link>
-
-            <Link to="/cart" className="cart-button">
-              🛒 Cart ({cartItems.length})
-            </Link>
+            <Link to="/home" className="nav-card"> <FaHome color="#0d0202" /> Home</Link>
+            <Link to="/veg" className="nav-card"><FaLeaf color="#075b1e" /> Veg</Link>
+            <Link to="/nonveg" className="nav-card"><GiChickenOven color="#5e220a"  />  Nonveg</Link>
+            <Link to="/desserts" className="nav-card"><GiCakeSlice color="#5e220a"  /> Desserts</Link>
+            <Link to="/dairy" className="nav-card"><GiMilkCarton color="#0c0d0d" />Dairy</Link>
+            <Link to="/cart" className="cart-button"><FaShoppingCart color="#14050c" /> Cart ({cartItems.length}) </Link>
+            
           </div>
 
         </nav>
@@ -42,7 +44,9 @@ function App() {
             <Route path="/veg" element={<Veg />} />
             <Route path="/nonveg" element={<Nonveg />} />
             <Route path="/desserts" element={<Desserts />} />
+            <Route path="/dairy" element={<Dairy />}/>
             <Route path="/cart" element={<Cart />} />
+            
           </Routes>
         </div>
 
