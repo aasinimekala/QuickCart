@@ -105,3 +105,69 @@ body,
   width: 100%;
   min-height: calc(100vh - 70px);
 }
+
+/* Welcome text */
+.menu > span {
+  color: #f5c6dc;
+  background: transparent;
+  padding: 10px 5px;
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Logout text */
+.menu > button {
+  background: transparent;
+  color: #f5c6dc;
+  border: none;
+  padding: 10px 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 5px;
+  white-space: nowrap;
+}
+
+.menu > button:hover {
+  color: white;
+  text-decoration: underline;
+}
+/* Mobile responsive navbar */
+@media (max-width: 600px) {
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 10px;
+  }
+
+  .menu > a {
+    flex: 0 1 calc(50% - 10px);
+    text-align: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  /* Welcome text */
+  .menu > span {
+    margin-left: auto;
+    font-size: 14px;
+    padding: 8px 2px;
+    white-space: nowrap;
+  }
+
+  /* Logout text */
+  .menu > button {
+    margin: 0;
+    padding: 8px 5px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+
+
