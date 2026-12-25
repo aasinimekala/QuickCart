@@ -5,14 +5,14 @@ import { useDispatch } from 'react-redux';
 import { addToCart } from './CartSlice';
 import 'react-toastify/dist/ReactToastify.css';
 import { toast, ToastContainer } from 'react-toastify';
-
+//creates desserts component
 function Desserts() {
-
+//stores all desserts details in an array
   let desserts = [
     {
-      id: 1,
+      id: 1, 
       name: 'Chocolate Cake',
-      price: 120,
+      price: 120, 
       quantity: '1 slice',
       image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500'
     },
@@ -80,35 +80,36 @@ function Desserts() {
       image: '/images/gulabjamun.png'
     }
   ]
+//creates dispatch function to send actions to redux store
    let dispatch = useDispatch();
   return (
     <>
+    
       <div className="dessert-page">
+    {/*displays toast messages at top right for 2 seconds*/}
         <ToastContainer position="top-right" autoClose={2000}/>
-
-        
-
+    {/*displays title for desserts page*/}
         <h2 className="dessert-title">
           Shop Your Favourite Desserts
         </h2>
-
+     
         <div className="dessert-container">
-
+    {/*maps through each dessert in arrray and creates card for it with image,name,quantity,price,addtocart button*/}
           {desserts.map((item) => (
+    
             <div className="dessert-card" key={item.id}>
-
+     
               <div className="dessert-image">
                 <img src={item.image} alt={item.name} />
               </div>
-
               <h3>{item.name}</h3>
-
               <p>{item.quantity}</p>
-
+         {/*container for price and addtocart button*/}
               <div className="dessert-bottom">
                 <h3>₹{item.price}</h3>
+                {/*executes when add to cart button is clicked,sends selected dessert details to redux store and displays success message*/}
                 <button onClick={() => {dispatch(addToCart(item));toast.success(`Item ${item.name} added to cart successfully!`);}}>
-                                                  AddToCart
+                AddToCart
                 </button>
               </div>
 
@@ -120,7 +121,7 @@ function Desserts() {
     </>
   )
 }
-
+//exports desserts component so that others can use
 export default Desserts
 
 

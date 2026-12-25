@@ -5,8 +5,9 @@ import { useDispatch } from 'react-redux'
 import { addToCart } from './CartSlice'
 import 'react-toastify/dist/ReactToastify.css';
 import { toast, ToastContainer } from 'react-toastify';
+//creates veg component 
 function Veg() {
-
+//stores all vegetable details in an array
   let vegetables = [
     { id: 1, name: 'Fresh Tomatoes', price: 30, quantity: '500 g', image: 'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500' },
     { id: 2, name: 'Fresh Potatoes', price: 25, quantity: '1 kg', image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500' },
@@ -29,35 +30,34 @@ function Veg() {
     { id: 19, name: 'Green Peas', price: 45, quantity: '500 g', image: '/images/greenpeas.png' },
     { id: 20, name: 'Sweet Corn', price: 35, quantity: '2 pieces', image: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=500' }
   ]
+  //creates dispatch function to send actions to redux store
   let dispatch = useDispatch();
 
-  return (
-    
+  return (    
     <>
     <div className="veg-page">
+      {/*displays toast messages at top right for 2 seconds*/} 
       <ToastContainer position="top-right" autoClose={2000}/>
-      
-
+      {/*displays title for veg page*/}
         <h2 className="veg-title">Shop Fresh Vegetables</h2>
-
+      {/*container for all vegetable cards*/}
         <div className="veg-container">
-
-          {vegetables.map((item) => (
+        {/*maps through each vegetable in array and creates card for it with image,name,quantity,price,add to cart button*/}
+         {vegetables.map((item) => (
             <div className="veg-card" key={item.id}>
-
+            {/*displays image*/}
               <div className="veg-image">
                 <img src={item.image} alt={item.name} />
               </div>
-
+            {/*displays name and quantity*/}
               <h3>{item.name}</h3>
-
               <p>{item.quantity}</p>
 
-
+             {/*displays price and add to cart button*/}
               <div className="veg-bottom">
                 <h3>₹{item.price}</h3>
+                {/*executes when add to cart button is clicked,,dispatches addToCart action to redux store and displays toast message*/}
                 <button onClick={() => {dispatch(addToCart(item));toast.success(`Item ${item.name} added to cart successfullu!`);}}>
-
                   AddToCart
                 </button>
               </div>
@@ -71,7 +71,7 @@ function Veg() {
     </>
   )
 }
-
+//exports veg component so it can be used in other files
 export default Veg
 
              

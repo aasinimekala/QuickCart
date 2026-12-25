@@ -1,13 +1,13 @@
 
 import React from 'react'
 import './Dairy.css'
-import { useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux' 
 import { addToCart } from './CartSlice'
 import 'react-toastify/dist/ReactToastify.css'
 import { toast, ToastContainer } from 'react-toastify'
-
+//creates diary component
 function Dairy() {
-
+//stores all diary products in an array
   let dairyItems = [
     {
       id: 1,
@@ -75,35 +75,31 @@ function Dairy() {
     
       
   ]
-
+//creates dispatch function to send actions to redux store
   let dispatch = useDispatch()
-
   return (
     <>
       <div className="dairy-page">
-
+{/*displays toast message at top right for 2 seconds*/}
         <ToastContainer position="top-right" autoClose={2000} />
-
+{/*displays page heading*/}
         <h2 className="dairy-title">
           Shop Your Favourite Dairy Products
         </h2>
 
         <div className="dairy-container">
-
-          {dairyItems.map((item) => (
-            <div className="dairy-card" key={item.id}>
-
+    {/*maps through each item in an array*/}
+          {dairyItems.map((item) => ( <div className="dairy-card" key={item.id}>
+   
               <div className="dairy-image">
                 <img src={item.image} alt={item.name} />
               </div>
-
               <h3>{item.name}</h3>
-
               <p>{item.quantity}</p>
-
+{/*contains price and addtocart button*/}
               <div className="dairy-bottom">
                 <h3>₹{item.price}</h3>
-
+{/*executes when addtocart button is clicked , sends selected item details to redux store and displays success message*/}
                 <button onClick={() => {dispatch(addToCart(item));toast.success(`Item ${item.name} added to cart successfully!`) }}>
                   AddToCart
                 </button>
@@ -117,5 +113,5 @@ function Dairy() {
     </>
   )
 }
-
+//exports dairy components to other other files
 export default Dairy
