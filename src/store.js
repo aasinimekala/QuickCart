@@ -1,11 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
-import cartReducers from "./CartSlice"
-//create redux store
+import cartReducer from "./CartSlice";
+import cuponReducer from "./couponSlice";
+
 const store = configureStore({
-//combine all reducers inside the store
-    reducer: {
-        cart: cartReducers//stores cart reducer under name cart
-    }
+  reducer: {
+    cart: cartReducer,
+    cuponDetails: cuponReducer,
+  },
 });
-//exportd stores 
+
 export default store;

@@ -367,3 +367,57 @@
     max-width: 300px;
   }
 }
+.coupon-section {
+  margin: 20px 0;
+  display: block;
+  width: 100%;
+}
+
+.coupon-section h3 {
+  color: #493447;
+  margin: 15px 0;
+}
+
+.coupon-section input {
+  width: 250px;
+  padding: 12px;
+  border: 1px solid #d9b8d3;
+  border-radius: 6px;
+  outline: none;
+  background: #fff9fc;
+  color: #493447;
+  font-size: 15px;
+}
+
+.coupon-section input::placeholder {
+  color: #9b8498;
+}
+
+.coupon-section button {
+  padding: 12px 22px;
+  margin-left: 10px;
+  background: #493447;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.coupon-section button:hover {
+  background: #72516e;
+}
+
+.coupon-section p {
+  color: #248044;
+  margin: 15px 0;
+}
+
+/* Coupon details */
+.coupon-section div {
+  margin-top: 15px;
+}
+
+.coupon-section div h3 {
+  margin: 15px 0;
+  text-align: center;
+}

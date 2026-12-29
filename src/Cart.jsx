@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import './Cart.css'
 import { toast, ToastContainer } from 'react-toastify'
@@ -9,6 +9,7 @@ import emailjs from "@emailjs/browser";
 import Swal from 'sweetalert2'
 import confetti from 'canvas-confetti'
 import { useNavigate } from 'react-router-dom'
+import { applyCupon, resetCoupon } from './couponSlice'
 //creates cart components
 function Cart() {
 //get cart items from redux store
@@ -16,15 +17,34 @@ function Cart() {
 //create dispatch to send actions to redux
   let dispatch = useDispatch()
   let navigate = useNavigate()
+  let [cupon, setCupon] = useState("");
+  let { code, discount: discountPercentage, applied, message } = useSelector(
+  (globalState) => globalState.cuponDetails
+);
+useEffect(() => {
+  if (cartItems.length === 0) {
+    dispatch(resetCoupon());
+    setCupon("");
+  }
+}, [cartItems.length, dispatch]);
+  
+
+  
 // Calculate subtotal (amount before discount and tax)
  let subtotal = cartItems.reduce(
-  (total, item) => total + (item.price * item.quantity), 0);
-// Calculate 10% discount
-let discount = subtotal * 0.10;
-// Calculate 5% tax after discount
-let tax = (subtotal - discount) * 0.05;
-// Calculate final grand total
-let grandTotal = subtotal - discount + tax;
+  (total, item) => total + (item.price * item.quantity), 0
+);
+// Coupon discount
+let couponDiscountAmount = (subtotal * discountPercentage) / 100;
+
+// Amount after coupon discount
+let finalAmountAfterCoupon = subtotal - couponDiscountAmount;
+
+// Existing 5% tax
+let tax = finalAmountAfterCoupon * 0.05;
+
+// Final amount
+let grandTotal = finalAmountAfterCoupon + tax;
 // Create state to store customer email
 const [customerEmail, setCustomerEmail] = useState("");
 let orderId = "QC-" + Math.floor(100000 + Math.random() * 900000);
@@ -37,7 +57,6 @@ let orderId = "QC-" + Math.floor(100000 + Math.random() * 900000);
     })),
     cost: {
       subtotal: subtotal.toFixed(2),
-      discount: discount.toFixed(2),
       tax: tax.toFixed(2),   
       total: grandTotal.toFixed(2),
     },
@@ -198,16 +217,56 @@ let countdown = setInterval(() => {
               </div>
             </div>
              ))}
+             <div className="coupon-section">
+             <input
+             type="text" placeholder="Enter coupon" value={cupon} onChange={(e) => setCupon(e.target.value)}/>
+
+             <button onClick={() => dispatch(applyCupon(cupon))}>
+             Apply Coupon
+             </button>
+             {applied && (
+             <button onClick={() => {dispatch(resetCoupon());setCupon("");}}>
+             Remove Coupon
+             </button>
+             )}
+             {message && (
+             <h3 style={{ color: applied ? "purple" : "red" }}>
+              {message}
+             </h3>
+             )}
+
+            {applied && (
+             <div>
+              <h3>Coupon Code: {code}</h3>
+              <h3>Coupon Discount: {discountPercentage}%</h3>
+              <h3>Coupon Discount Amount: ₹{couponDiscountAmount.toFixed(2)}</h3>
+             </div>
+            )}
+           </div>
+          
     {/*displays grandtotal and qr code*/}
           <div className="grand-total">
-             <h2>Order Summary</h2>
-             <h3>Subtotal: ₹{subtotal.toFixed(2)}</h3>
-              <h3>Discount (10%): -₹{discount.toFixed(2)}</h3>
-              <h3>Tax (5%): ₹{tax.toFixed(2)}</h3>
-              <h2>Grand Total: ₹{grandTotal.toFixed(2)}</h2>
+             
+  <h2>Order Summary</h2>
+
+  <h3>Subtotal: ₹{subtotal.toFixed(2)}</h3>
+
+  {applied && (
+    <>
+      <h3>Coupon ({discountPercentage}%): -₹{couponDiscountAmount.toFixed(2)}</h3>
+     
+    </>
+  )}
+
+  <h3>Tax (5%): ₹{tax.toFixed(2)}</h3>
+
+  <h2>Grand Total: ₹{grandTotal.toFixed(2)}</h2>
+
               <p>Scan Here To Pay Via UPI</p>
               <QRCode value={`upi://pay?pa=9640785006@ybl&pn=QuickStore&am=${grandTotal.toFixed(2)}&cu=INR`} />
           </div>
+          
+
           <div>
         <label>  Enter your Gmail to receive order confirmation </label>
         <input
@@ -217,6 +276,7 @@ let countdown = setInterval(() => {
           placeholder="you@example.com"
         />
       </div>
+      
       <button onClick={handleCheckout}> Confirm & Place Order</button>
       <button onClick={Notification}>Notify!</button>
      
@@ -230,3 +290,4 @@ let countdown = setInterval(() => {
 }
 //exports cart component
 export default Cart
+
