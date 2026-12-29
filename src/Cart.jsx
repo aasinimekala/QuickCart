@@ -18,6 +18,7 @@ function Cart() {
   let dispatch = useDispatch()
   let navigate = useNavigate()
   let [cupon, setCupon] = useState("");
+  const [time, setTime] = useState(600);
   let { code, discount: discountPercentage, applied, message } = useSelector(
   (globalState) => globalState.cuponDetails
 );
@@ -27,7 +28,27 @@ useEffect(() => {
     setCupon("");
   }
 }, [cartItems.length, dispatch]);
-  
+useEffect(() => {
+  if (applied === false) {
+    return;
+  }
+
+  const timer = setInterval(() => {
+    setTime((prev) => {
+      if (prev <= 1) {
+        clearInterval(timer);
+        dispatch(resetCoupon());
+        return 0;
+      }
+
+      return prev - 1;
+    });
+  }, 1000);
+
+  return () => clearInterval(timer);
+}, [applied, dispatch]);
+
+
 
   
 // Calculate subtotal (amount before discount and tax)
@@ -154,11 +175,6 @@ let countdown = setInterval(() => {
 
   });
  };
-  
-
-  
-
-
   return (
     <div className="cart-container">
       <ToastContainer position="top-right" autoClose={5000} />
@@ -234,8 +250,13 @@ let countdown = setInterval(() => {
               {message}
              </h3>
              )}
-
-            {applied && (
+             {applied === true && time > 0 && (
+              <p>
+                Coupon expires in: {Math.floor(time / 60)}:
+                {(time % 60).toString().padStart(2, "0")}
+              </p>
+              )}
+             {applied && (
              <div>
               <h3>Coupon Code: {code}</h3>
               <h3>Coupon Discount: {discountPercentage}%</h3>
@@ -250,6 +271,7 @@ let countdown = setInterval(() => {
   <h2>Order Summary</h2>
 
   <h3>Subtotal: ₹{subtotal.toFixed(2)}</h3>
+
 
   {applied && (
     <>

@@ -18,7 +18,7 @@ const cuponSlice = createSlice({
         state.code = finalCuponCode;
         state.discount = coupons[finalCuponCode];
         state.applied = true;
-        state.message = `Coupon "${finalCuponCode}" applied! You got ${coupons[finalCuponCode]}% off.`;
+        state.message = `Woohoo! Your coupon ${finalCuponCode} is activated successfully!`;
       } else {
         state.code = "";
         state.discount = 0;
