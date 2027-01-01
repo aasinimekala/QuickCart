@@ -3,35 +3,103 @@
 .dessert-page {
   min-height: 100vh;
   padding: 30px 5%;
-  background: #fff8fb;
+  background: #F8E2D8;
 }
 
-/* Dessert heading banner */
+/* Heading and filter */
+.dessert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 35px;
+  gap: 15px;
+}
+
 .dessert-heading {
+  flex: 1;
   text-align: center;
-  padding: 45px 20px;
-  margin-bottom: 35px;
-  border-radius: 22px;
-  background: linear-gradient(120deg, #f8c8dc, #e6d9fa);
-  box-shadow: 0 5px 18px rgba(117, 69, 104, 0.10);
 }
 
 .dessert-heading h1 {
-  color: #754568;
-  font-size: 34px;
-  margin-bottom: 12px;
+  color: #405046;
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0 0 10px;
 }
 
 .dessert-heading p {
-  color: #754568;
-  font-size: 17px;
+  color: #78665E;
+  font-size: 15px;
+  margin: 0;
 }
 
-/* Section title */
-.dessert-title {
-  color: #754568;
-  font-size: 27px;
-  margin: 25px 0;
+/* Filter button */
+.dessert-filter-section {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dessert-filter-button {
+  background: #405046;
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dessert-filter-button:hover {
+  background: #536456;
+}
+
+/* Filter dropdown */
+.dessert-filter-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 210px;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(73, 59, 52, 0.18);
+  z-index: 10;
+}
+
+.dessert-filter-dropdown h4 {
+  color: #405046;
+  margin: 0 0 12px;
+}
+
+.dessert-filter-dropdown label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #493B34;
+  font-size: 13px;
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.dessert-filter-dropdown input {
+  accent-color: #405046;
+}
+
+.dessert-filter-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.dessert-filter-actions button {
+  background: #405046;
+  color: white;
+  border: none;
+  padding: 7px 15px;
+  border-radius: 7px;
+  cursor: pointer;
 }
 
 /* Product grid */
@@ -43,26 +111,28 @@
 
 /* Product cards */
 .dessert-card {
-  background: white;
+  background: #FFF5EF;
   padding: 15px;
   border-radius: 18px;
-  border: 1px solid #f5dce9;
-  box-shadow: 0 4px 15px rgba(117, 69, 104, 0.08);
+  border: 1px solid #EDCFC1;
+  box-shadow: 0 4px 15px rgba(73, 59, 52, 0.08);
   transition: 0.3s;
+  min-width: 0;
 }
 
 .dessert-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 8px 20px rgba(216, 91, 145, 0.18);
+  box-shadow: 0 8px 20px rgba(184, 129, 109, 0.18);
 }
 
-/* Dessert images */
+/* Dessert image */
 .dessert-image {
   width: 100%;
   height: 150px;
-  background: #fff0f6;
+  background: #FBE4D8;
   border-radius: 14px;
   overflow: hidden;
+  position: relative;
 }
 
 .dessert-image img {
@@ -71,59 +141,171 @@
   object-fit: cover;
 }
 
+/* Moving badges */
+
+/* Moving badges with shine effect */
+
+/* Moving badges with shine effect */
+.dessert-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-block;
+  background: linear-gradient(135deg, #B8816D, #D9AD9B);
+  color: #405046;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  box-shadow: 0 3px 8px rgba(73, 59, 52, 0.2);
+  overflow: hidden;
+  animation: dessertBadgeFloat 2s ease-in-out infinite;
+}
+
+.dessert-badge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+  animation: dessertBadgeShine 2.5s infinite;
+}
+
+@keyframes dessertBadgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes dessertBadgeShine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
 /* Product details */
-.dessert-card h3 {
-  color: #754568;
+.dessert-details h3 {
+  color: #405046;
   font-size: 16px;
   margin: 13px 0 7px;
 }
 
-.dessert-card p {
-  color: #888;
-  font-size: 14px;
-  margin: 5px 0 12px;
+.dessert-rating {
+  color: #78665E;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 8px 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
 }
 
-/* Price and add button */
+.dessert-rating span {
+  color: #E5A52B;
+}
+
+.dessert-rating small {
+  color: #927E74;
+  font-size: 12px;
+}
+
+.dessert-quantity {
+  color: #927E74;
+  font-size: 13px;
+  margin: 5px 0 9px;
+}
+
+/* Price and Add to Cart */
 .dessert-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-top: 12px;
 }
 
-.dessert-bottom h3 {
-  color: #d85b91;
+.dessert-price-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.dessert-original-price {
+  color: #927E74;
+  font-size: 12px;
+  text-decoration: line-through;
+}
+
+.dessert-price {
+  color: #405046;
   font-size: 19px;
-  margin: 0;
+  font-weight: bold;
+}
+
+.dessert-discount {
+  color: #B8816D;
+  font-size: 11px;
+  font-weight: bold;
 }
 
 .dessert-bottom button {
-  background: linear-gradient(135deg, #e98bb7, #c69bea);
+  background: #405046;
   color: white;
   border: none;
-  padding: 9px 19px;
-  border-radius: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
   transition: 0.3s;
+  white-space: nowrap;
 }
 
 .dessert-bottom button:hover {
-  background: #754568;
+  background: #B8816D;
   transform: scale(1.05);
 }
 
+/* No products */
+.dessert-no-products {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #405046;
+  padding: 30px;
+}
+
 /* Responsive design */
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .dessert-container {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .dessert-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 650px) {
   .dessert-container {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 13px;
   }
 
@@ -131,12 +313,29 @@
     padding: 20px 12px;
   }
 
+  .dessert-header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
   .dessert-heading h1 {
     font-size: 25px;
+  }
+
+  .dessert-filter-section {
+    width: 100%;
   }
 
   .dessert-image {
     height: 120px;
   }
-}
 
+  .dessert-card {
+    padding: 10px;
+  }
+
+  .dessert-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
